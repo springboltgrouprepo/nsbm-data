@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://springboltgrouprepo.github.io/nsbm-data/sitemap.xml
