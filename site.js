@@ -7,6 +7,19 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const menu = $('#menu'), nav = $('nav');
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('open')));
 nav.addEventListener('click', () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); });
+// Industries menu: opens on hover, or with the arrow button for keyboard and touch.
+const has = $('.has'), chev = $('.chev');
+const mega = on => { has.classList.toggle('on', on); chev.setAttribute('aria-expanded', on); };
+chev.addEventListener('click', e => { e.stopPropagation(); mega(!has.classList.contains('on')); });
+if (matchMedia('(hover:hover)').matches) { has.addEventListener('mouseenter', () => mega(true)); has.addEventListener('mouseleave', () => mega(false)); }
+has.addEventListener('click', e => { if (e.target.closest('a')) mega(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { mega(false); } });
+document.addEventListener('click', e => { if (!has.contains(e.target)) mega(false); });
+// The message example plays once each time it scrolls into view. Without motion it is simply all there.
+const chat = $('.chat');
+if (chat && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) chat.classList.add('go'); else if (!e.intersectionRatio) chat.classList.remove('go'); }, { threshold: [0, .5] }).observe(chat);
+}
 // Industry links preselect the fit check.
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-ind]'); if (!a) return;
